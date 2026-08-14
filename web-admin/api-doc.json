@@ -1,0 +1,833 @@
+﻿{
+  "openapi": "3.0.0",
+  "paths": {
+    "/admin/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/LoginDto" } }
+          }
+        },
+        "responses": { "201": { "description": "" } },
+        "summary": "用户登录",
+        "tags": ["认证"]
+      }
+    },
+    "/admin/auth/userInfo": {
+      "get": {
+        "operationId": "AuthController_getUserInfo",
+        "parameters": [],
+        "responses": { "200": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "summary": "获取用户信息",
+        "tags": ["认证"]
+      }
+    },
+    "/admin/auth/refresh": {
+      "post": {
+        "operationId": "AuthController_refresh",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/RefreshTokenDto" } }
+          }
+        },
+        "responses": { "201": { "description": "" } },
+        "summary": "刷新Token",
+        "tags": ["认证"]
+      }
+    },
+    "/admin/auth/logout": {
+      "post": {
+        "operationId": "AuthController_logout",
+        "parameters": [],
+        "responses": { "201": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "summary": "退出登录",
+        "tags": ["认证"]
+      }
+    },
+    "/admin/user": {
+      "get": {
+        "operationId": "UserController_findAll",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "页码",
+            "schema": { "default": 1, "type": "number" }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "description": "每页条数",
+            "schema": { "default": 10, "type": "number" }
+          },
+          {
+            "name": "username",
+            "required": false,
+            "in": "query",
+            "description": "用户名",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "nickname",
+            "required": false,
+            "in": "query",
+            "description": "昵称",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "phone",
+            "required": false,
+            "in": "query",
+            "description": "手机号",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "状态: 0-禁用 1-启用",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/UserListVo" } }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "获取用户列表",
+        "tags": ["用户管理"]
+      },
+      "post": {
+        "operationId": "UserController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": { "$ref": "#/components/schemas/CreateUserFormDto" }
+            }
+          }
+        },
+        "responses": { "200": { "description": "成功" } },
+        "security": [{ "bearer": [] }],
+        "summary": "创建用户",
+        "tags": ["用户管理"]
+      }
+    },
+    "/admin/user/{id}": {
+      "get": {
+        "operationId": "UserController_findOne",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "number" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/UserVo" } }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "获取用户详情",
+        "tags": ["用户管理"]
+      },
+      "put": {
+        "operationId": "UserController_update",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "number" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": { "$ref": "#/components/schemas/UpdateUserFormDto" }
+            }
+          }
+        },
+        "responses": { "200": { "description": "成功" } },
+        "security": [{ "bearer": [] }],
+        "summary": "更新用户",
+        "tags": ["用户管理"]
+      },
+      "delete": {
+        "operationId": "UserController_remove",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "number" } }
+        ],
+        "responses": { "200": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "summary": "删除用户",
+        "tags": ["用户管理"]
+      }
+    },
+    "/admin/captcha": {
+      "get": {
+        "operationId": "CaptchaController_generate",
+        "parameters": [],
+        "responses": { "200": { "description": "" } },
+        "summary": "登录时获取验证码 - 返回为data空时为无需验证码",
+        "tags": ["验证码"]
+      }
+    },
+    "/admin/config": {
+      "get": {
+        "operationId": "ConfigController_findAll",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "页码",
+            "schema": { "default": 1, "type": "number" }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "description": "每页条数",
+            "schema": { "default": 10, "type": "number" }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "配置名称",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "group",
+            "required": false,
+            "in": "query",
+            "description": "配置分组",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ConfigListVo" } }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "获取配置列表",
+        "tags": ["系统配置"]
+      },
+      "post": {
+        "operationId": "ConfigController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/CreateConfigDto" } }
+          }
+        },
+        "responses": { "200": { "description": "成功" } },
+        "security": [{ "bearer": [] }],
+        "summary": "创建配置",
+        "tags": ["系统配置"]
+      }
+    },
+    "/admin/config/key/{configKey}": {
+      "get": {
+        "operationId": "ConfigController_findByKey",
+        "parameters": [
+          { "name": "configKey", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "summary": "根据配置键获取值",
+        "tags": ["系统配置"]
+      }
+    },
+    "/admin/config/{id}": {
+      "get": {
+        "operationId": "ConfigController_findOne",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "number" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ConfigVo" } }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "获取配置详情",
+        "tags": ["系统配置"]
+      },
+      "put": {
+        "operationId": "ConfigController_update",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "number" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/UpdateConfigDto" } }
+          }
+        },
+        "responses": { "200": { "description": "成功" } },
+        "security": [{ "bearer": [] }],
+        "summary": "更新配置",
+        "tags": ["系统配置"]
+      },
+      "delete": {
+        "operationId": "ConfigController_remove",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "number" } }
+        ],
+        "responses": { "200": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "summary": "删除配置",
+        "tags": ["系统配置"]
+      }
+    },
+    "/admin/role": {
+      "get": {
+        "operationId": "RoleController_findAll",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "页码",
+            "schema": { "default": 1, "type": "number" }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "description": "每页条数",
+            "schema": { "default": 10, "type": "number" }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "角色名称",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "状态: 0-禁用 1-启用",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/RoleListVo" } }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "获取角色列表",
+        "tags": ["角色管理"]
+      },
+      "post": {
+        "operationId": "RoleController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/CreateRoleDto" } }
+          }
+        },
+        "responses": { "200": { "description": "成功" } },
+        "security": [{ "bearer": [] }],
+        "summary": "创建角色",
+        "tags": ["角色管理"]
+      }
+    },
+    "/admin/role/{id}": {
+      "get": {
+        "operationId": "RoleController_findOne",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "number" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/RoleVo" } }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "获取角色详情",
+        "tags": ["角色管理"]
+      },
+      "put": {
+        "operationId": "RoleController_update",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "number" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/UpdateRoleDto" } }
+          }
+        },
+        "responses": { "200": { "description": "成功" } },
+        "security": [{ "bearer": [] }],
+        "summary": "更新角色",
+        "tags": ["角色管理"]
+      },
+      "delete": {
+        "operationId": "RoleController_remove",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "number" } }
+        ],
+        "responses": { "200": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "summary": "删除角色",
+        "tags": ["角色管理"]
+      }
+    },
+    "/admin/menu": {
+      "get": {
+        "operationId": "MenuController_findAll",
+        "parameters": [
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "菜单名称",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "状态: 0-禁用 1-启用",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/MenuVo" } }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "获取菜单列表",
+        "tags": ["菜单管理"]
+      },
+      "post": {
+        "operationId": "MenuController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/CreateMenuDto" } }
+          }
+        },
+        "responses": { "200": { "description": "成功" } },
+        "security": [{ "bearer": [] }],
+        "summary": "创建菜单",
+        "tags": ["菜单管理"]
+      }
+    },
+    "/admin/menu/tree": {
+      "get": {
+        "operationId": "MenuController_findTree",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/MenuTreeVo" }
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "获取菜单树",
+        "tags": ["菜单管理"]
+      }
+    },
+    "/admin/menu/{id}": {
+      "get": {
+        "operationId": "MenuController_findOne",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "number" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/MenuVo" } }
+            }
+          }
+        },
+        "security": [{ "bearer": [] }],
+        "summary": "获取菜单详情",
+        "tags": ["菜单管理"]
+      },
+      "put": {
+        "operationId": "MenuController_update",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "number" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/UpdateMenuDto" } }
+          }
+        },
+        "responses": { "200": { "description": "成功" } },
+        "security": [{ "bearer": [] }],
+        "summary": "更新菜单",
+        "tags": ["菜单管理"]
+      },
+      "delete": {
+        "operationId": "MenuController_remove",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "number" } }
+        ],
+        "responses": { "200": { "description": "" } },
+        "security": [{ "bearer": [] }],
+        "summary": "删除菜单",
+        "tags": ["菜单管理"]
+      }
+    }
+  },
+  "info": {
+    "title": "sys-nest-admin API",
+    "description": "通用后台管理系统API文档",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": { "bearer": { "scheme": "bearer", "bearerFormat": "JWT", "type": "http" } },
+    "schemas": {
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "username": { "type": "string", "description": "用户名" },
+          "password": { "type": "string", "description": "密码" },
+          "captcha": { "type": "string", "description": "验证码" },
+          "captchaKey": { "type": "string", "description": "验证码key" }
+        },
+        "required": ["username", "password"]
+      },
+      "RefreshTokenDto": {
+        "type": "object",
+        "properties": { "refreshToken": { "type": "string", "description": "刷新Token" } },
+        "required": ["refreshToken"]
+      },
+      "RoleVo": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "number", "description": "ID" },
+          "createdAt": { "format": "date-time", "type": "string", "description": "创建时间" },
+          "updatedAt": { "format": "date-time", "type": "string", "description": "更新时间" },
+          "name": { "type": "string", "description": "角色名称" },
+          "code": { "type": "string", "description": "角色编码" },
+          "status": { "type": "string", "description": "状态: 0-禁用 1-启用" },
+          "sort": { "type": "number", "description": "排序" },
+          "remark": { "type": "string", "description": "备注" },
+          "menus": {
+            "description": "菜单列表",
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/MenuVo" }
+          }
+        },
+        "required": ["id", "createdAt", "updatedAt", "name", "code", "status"]
+      },
+      "UserVo": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "number", "description": "ID" },
+          "createdAt": { "format": "date-time", "type": "string", "description": "创建时间" },
+          "updatedAt": { "format": "date-time", "type": "string", "description": "更新时间" },
+          "username": { "type": "string", "description": "用户名" },
+          "nickname": { "type": "string", "description": "昵称" },
+          "email": { "type": "string", "description": "邮箱" },
+          "phone": { "type": "string", "description": "手机号" },
+          "avatar": { "type": "string", "description": "头像" },
+          "status": { "type": "string", "description": "状态: 0-禁用 1-启用" },
+          "remark": { "type": "string", "description": "备注" },
+          "roles": {
+            "description": "角色列表",
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/RoleVo" }
+          }
+        },
+        "required": ["id", "createdAt", "updatedAt", "username", "status"]
+      },
+      "UserListVo": {
+        "type": "object",
+        "properties": {
+          "list": {
+            "description": "用户列表",
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/UserVo" }
+          },
+          "total": { "type": "number", "description": "总数" }
+        },
+        "required": ["list", "total"]
+      },
+      "CreateUserFormDto": {
+        "type": "object",
+        "properties": {
+          "username": { "type": "string", "description": "用户名" },
+          "password": { "type": "string", "description": "密码" },
+          "nickname": { "type": "string", "description": "昵称" },
+          "email": { "type": "string", "description": "邮箱" },
+          "phone": { "type": "string", "description": "手机号" },
+          "status": { "type": "string", "description": "状态: 0-禁用 1-启用", "default": "1" },
+          "remark": { "type": "string", "description": "备注" },
+          "roleIds": {
+            "description": "角色ID列表",
+            "type": "array",
+            "items": { "type": "number" }
+          },
+          "avatarFile": { "type": "string", "format": "binary", "description": "头像文件" }
+        },
+        "required": ["username", "password"]
+      },
+      "UpdateUserFormDto": {
+        "type": "object",
+        "properties": {
+          "username": { "type": "string", "description": "用户名" },
+          "password": { "type": "string", "description": "密码" },
+          "nickname": { "type": "string", "description": "昵称" },
+          "email": { "type": "string", "description": "邮箱" },
+          "phone": { "type": "string", "description": "手机号" },
+          "status": { "type": "string", "description": "状态: 0-禁用 1-启用", "default": "1" },
+          "remark": { "type": "string", "description": "备注" },
+          "roleIds": {
+            "description": "角色ID列表",
+            "type": "array",
+            "items": { "type": "number" }
+          },
+          "avatarFile": { "type": "string", "format": "binary", "description": "头像文件" }
+        }
+      },
+      "ConfigVo": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "number", "description": "ID" },
+          "createdAt": { "format": "date-time", "type": "string", "description": "创建时间" },
+          "updatedAt": { "format": "date-time", "type": "string", "description": "更新时间" },
+          "configKey": { "type": "string", "description": "配置键" },
+          "configValue": { "type": "string", "description": "配置值" },
+          "name": { "type": "string", "description": "配置名称" },
+          "group": { "type": "string", "description": "配置分组" },
+          "remark": { "type": "string", "description": "备注" }
+        },
+        "required": ["id", "createdAt", "updatedAt", "configKey", "configValue", "name", "group"]
+      },
+      "ConfigListVo": {
+        "type": "object",
+        "properties": {
+          "list": {
+            "description": "配置列表",
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/ConfigVo" }
+          },
+          "total": { "type": "number", "description": "总数" },
+          "page": { "type": "number", "description": "当前页" },
+          "pageSize": { "type": "number", "description": "每页条数" }
+        },
+        "required": ["list", "total", "page", "pageSize"]
+      },
+      "CreateConfigDto": {
+        "type": "object",
+        "properties": {
+          "configKey": { "type": "string", "description": "配置键" },
+          "configValue": { "type": "string", "description": "配置值" },
+          "name": { "type": "string", "description": "配置名称" },
+          "group": { "type": "string", "description": "配置分组", "default": "system" },
+          "remark": { "type": "string", "description": "备注" }
+        },
+        "required": ["configKey", "configValue", "name"]
+      },
+      "UpdateConfigDto": {
+        "type": "object",
+        "properties": {
+          "configKey": { "type": "string", "description": "配置键" },
+          "configValue": { "type": "string", "description": "配置值" },
+          "name": { "type": "string", "description": "配置名称" },
+          "group": { "type": "string", "description": "配置分组", "default": "system" },
+          "remark": { "type": "string", "description": "备注" }
+        }
+      },
+      "RoleListVo": {
+        "type": "object",
+        "properties": {
+          "list": {
+            "description": "角色列表",
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/RoleVo" }
+          },
+          "total": { "type": "number", "description": "总数" },
+          "page": { "type": "number", "description": "当前页" },
+          "pageSize": { "type": "number", "description": "每页条数" }
+        },
+        "required": ["list", "total", "page", "pageSize"]
+      },
+      "MenuVo": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "number", "description": "ID" },
+          "createdAt": { "format": "date-time", "type": "string", "description": "创建时间" },
+          "updatedAt": { "format": "date-time", "type": "string", "description": "更新时间" },
+          "name": { "type": "string", "description": "菜单名称" },
+          "parentId": { "type": "number", "description": "父菜单ID" },
+          "type": { "type": "number", "description": "菜单类型: 0-目录 1-菜单 2-按钮" },
+          "path": { "type": "string", "description": "路由路径" },
+          "component": { "type": "string", "description": "组件路径" },
+          "permission": { "type": "string", "description": "权限标识" },
+          "icon": { "type": "string", "description": "图标" },
+          "sort": { "type": "number", "description": "排序" },
+          "status": { "type": "string", "description": "状态: 0-禁用 1-启用" },
+          "visible": { "type": "string", "description": "是否可见: 0-隐藏 1-显示" },
+          "remark": { "type": "string", "description": "备注" }
+        },
+        "required": [
+          "id",
+          "createdAt",
+          "updatedAt",
+          "name",
+          "parentId",
+          "type",
+          "sort",
+          "status",
+          "visible"
+        ]
+      },
+      "CreateRoleDto": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "description": "角色名称" },
+          "code": { "type": "string", "description": "角色编码" },
+          "status": { "type": "string", "description": "状态: 0-禁用 1-启用", "default": "1" },
+          "sort": { "type": "number", "description": "排序" },
+          "remark": { "type": "string", "description": "备注" },
+          "menuIds": { "description": "菜单ID列表", "type": "array", "items": { "type": "number" } }
+        },
+        "required": ["name", "code"]
+      },
+      "UpdateRoleDto": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "description": "角色名称" },
+          "code": { "type": "string", "description": "角色编码" },
+          "status": { "type": "string", "description": "状态: 0-禁用 1-启用", "default": "1" },
+          "sort": { "type": "number", "description": "排序" },
+          "remark": { "type": "string", "description": "备注" },
+          "menuIds": { "description": "菜单ID列表", "type": "array", "items": { "type": "number" } }
+        }
+      },
+      "MenuTreeVo": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "number", "description": "ID" },
+          "createdAt": { "format": "date-time", "type": "string", "description": "创建时间" },
+          "updatedAt": { "format": "date-time", "type": "string", "description": "更新时间" },
+          "name": { "type": "string", "description": "菜单名称" },
+          "parentId": { "type": "number", "description": "父菜单ID" },
+          "type": { "type": "number", "description": "菜单类型: 0-目录 1-菜单 2-按钮" },
+          "path": { "type": "string", "description": "路由路径" },
+          "component": { "type": "string", "description": "组件路径" },
+          "permission": { "type": "string", "description": "权限标识" },
+          "icon": { "type": "string", "description": "图标" },
+          "sort": { "type": "number", "description": "排序" },
+          "status": { "type": "string", "description": "状态: 0-禁用 1-启用" },
+          "visible": { "type": "string", "description": "是否可见: 0-隐藏 1-显示" },
+          "remark": { "type": "string", "description": "备注" },
+          "children": {
+            "description": "子菜单",
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/MenuTreeVo" }
+          }
+        },
+        "required": [
+          "id",
+          "createdAt",
+          "updatedAt",
+          "name",
+          "parentId",
+          "type",
+          "sort",
+          "status",
+          "visible"
+        ]
+      },
+      "CreateMenuDto": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "description": "菜单名称" },
+          "parentId": { "type": "number", "description": "父菜单ID", "default": 0 },
+          "type": {
+            "type": "number",
+            "description": "菜单类型: 0-目录 1-菜单 2-按钮",
+            "default": 0
+          },
+          "path": { "type": "string", "description": "路由路径" },
+          "component": { "type": "string", "description": "组件路径" },
+          "permission": { "type": "string", "description": "权限标识" },
+          "icon": { "type": "string", "description": "图标" },
+          "sort": { "type": "number", "description": "排序", "default": 0 },
+          "status": { "type": "string", "description": "状态: 0-禁用 1-启用", "default": "1" },
+          "visible": { "type": "string", "description": "是否可见: 0-隐藏 1-显示", "default": "1" },
+          "remark": { "type": "string", "description": "备注" }
+        },
+        "required": ["name"]
+      },
+      "UpdateMenuDto": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "description": "菜单名称" },
+          "parentId": { "type": "number", "description": "父菜单ID", "default": 0 },
+          "type": {
+            "type": "number",
+            "description": "菜单类型: 0-目录 1-菜单 2-按钮",
+            "default": 0
+          },
+          "path": { "type": "string", "description": "路由路径" },
+          "component": { "type": "string", "description": "组件路径" },
+          "permission": { "type": "string", "description": "权限标识" },
+          "icon": { "type": "string", "description": "图标" },
+          "sort": { "type": "number", "description": "排序", "default": 0 },
+          "status": { "type": "string", "description": "状态: 0-禁用 1-启用", "default": "1" },
+          "visible": { "type": "string", "description": "是否可见: 0-隐藏 1-显示", "default": "1" },
+          "remark": { "type": "string", "description": "备注" }
+        }
+      }
+    }
+  }
+}
